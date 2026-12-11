@@ -56,7 +56,7 @@ namespace ApiOzon.Controllers
                     ExpiresAt = DateTimeOffset.UtcNow.AddMinutes(30),
                     Amount = clientRequest.Amount with { CurrencyCode = "643" },
                     DeliverySettings = new DeliverySettings { IsEnabled = true },
-                    Items = UpdateItemsCurrency(clientRequest.Items)
+                    Items = UpdateItemsCurrency(clientRequest.Items) // Ставка НДС приходит в запросе из фронтенда
                 };
 
                 var jsonOptions = new JsonSerializerOptions 
